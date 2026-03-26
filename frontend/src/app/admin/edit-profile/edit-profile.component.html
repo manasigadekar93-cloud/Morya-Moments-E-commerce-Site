@@ -1,0 +1,118 @@
+<!-- <div class="container">
+  <h2>Edit Details</h2> -->
+
+<!-- <div class="form-group">
+    <label>Mobile Number*</label>
+    <div class="mobile-box">
+      <span>56565475676</span>
+      <button class="change-btn">CHANGE</button>
+    </div>
+  </div> -->
+
+<!-- <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+    <input
+      type="text"
+      formControlName="fullName"
+      placeholder="Full Name"
+      required
+    />
+    <input type="email" formControlName="email" placeholder="Email" required />
+
+    <div class="gender-box">
+      <label>
+        <input type="radio" formControlName="gender" value="Male" /> Male
+      </label>
+      <label>
+        <input type="radio" formControlName="gender" value="Female" /> Female
+      </label>
+    </div> -->
+
+<!-- <input
+      type="date"
+      formControlName="birthday"
+      placeholder="Birthday (dd/mm/yyyy)"
+      required
+    /> -->
+
+<!-- <h4>Alternate mobile details</h4>
+    <div class="mobile-box">
+      <span>+91</span>
+      <input
+        type="text"
+        formControlName="alternateMobile"
+        placeholder="Mobile Number"
+      />
+    </div>
+
+    <input type="text" formControlName="hintName" placeholder="Hint name" />
+
+    <button type="submit" class="save-btn">SAVE DETAILS</button>
+  </form>
+</div> -->
+<main class="container">
+  <h2>Edit Profile</h2>
+  <form id="editProfileForm" class="profile-form">
+    <div class="unique-textbox-container">
+      <input
+        type="text"
+        id="uniqueTextbox"
+        class="unique-textbox"
+        placeholder=" "
+        required
+      />
+      <label for="uniqueTextbox" class="unique-textbox-label">Full Name</label>
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        type="phone"
+        id="uniqueTextbox"
+        class="unique-textbox"
+        placeholder=" "
+        required
+      />
+      <label for="uniqueTextbox" class="unique-textbox-label"
+        >Mobile Number</label
+      >
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        type="email"
+        id="uniqueTextbox"
+        class="unique-textbox"
+        placeholder=" "
+        required
+      />
+      <label for="uniqueTextbox" class="unique-textbox-label">Email</label>
+    </div>
+    <h4>Gender</h4>
+    <div class="radio-group">
+      <label class="radio-label">
+        <input type="radio" name="gender" value="male" required />
+        <span class="custom-radio"></span>
+        Male
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="gender" value="female" required />
+        <span class="custom-radio"></span>
+        Female
+      </label>
+    </div>
+
+    <div class="unique-textbox-container">
+      <input
+        type="date"
+        id="uniqueTextbox"
+        class="unique-textbox"
+        placeholder=" "
+        required
+      />
+      <label for="uniqueTextbox" class="unique-textbox-label"
+        >Date of Birth</label
+      >
+    </div>
+
+    <!-- <body>
+      <button class="hover-button" (click)="editProfile()">Hover Me</button>
+    </body> -->
+  </form>
+</main>

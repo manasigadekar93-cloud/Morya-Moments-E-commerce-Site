@@ -1,0 +1,96 @@
+<div class="flex">
+  <app-all-reports></app-all-reports>
+  <div class="mx-auto my-4">
+    <div class="mx-8">
+      <span class="text-3xl mx-auto">Order Report</span>
+    </div>
+    <div class="my-4 flex mx-8">
+      <div>
+        <label for="customerName" class="mx-2">Customer Name:</label>
+        <input
+          type="text"
+          id="customerName"
+          [(ngModel)]="filters.customerName"
+          name="customerName"
+          placeholder="Enter Customer Name"
+          class="border border-black-800 rounded-lg py-1"
+          (change)="onFilterChange()"
+        />
+      </div>
+      <div>
+        <label class="mx-2">Payment Type:</label>
+        <input
+          type="text"
+          [(ngModel)]="filters.paymentType"
+          placeholder="Enter Payment Type"
+          class="border border-black-800 rounded-lg py-1"
+          (change)="onFilterChange()"
+        />
+      </div>
+      <div>
+        <label for="date" class="mx-2">Order Date:</label>
+        <input
+          type="date"
+          id="date"
+          [(ngModel)]="filters.date"
+          name="date"
+          class="border border-black-800 rounded-lg py-1"
+          (change)="onFilterChange()"
+        />
+      </div>
+      <div>
+        <label for="status" class="mx-2">Status:</label>
+        <select
+          id="status"
+          [(ngModel)]="filters.status"
+          name="status"
+          class="border border-black-800 rounded-lg py-1"
+          (change)="onFilterChange()"
+        >
+          <option value="">All</option>
+          <option value="Pending">Pending</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+        </select>
+      </div>
+      <!-- <div>
+        <button (click)="fetchOrders()">Search</button>
+      </div> -->
+    </div>
+
+    <table class="border border-gray-800 bg-gray-100 mx-auto">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="border border-gray-800 py-2 px-2">User Name</th>
+          <th class="border border-gray-800 py-2 px-2">Email</th>
+          <th class="border border-gray-800 py-2 px-2">Mobile</th>
+          <th class="border border-gray-800 py-2 px-2">Payment Type</th>
+          <th class="border border-gray-800 py-2 px-2">Status</th>
+          <th class="border border-gray-800 py-2 px-2">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td class="border border-gray-700 py-2 px-2">
+            {{ order.userName }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ order.userEmail }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ order.userMobile }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ order.paymentType }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ order.status }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ order.date | date : "short" }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+<div
+  class="w-8/8 shadow h-10 card h-full w-full"
+  [routerLink]="'product/' + product._id"
+>
+  <div class="card h-full" style="width: 18rem">
+    <img
+      [src]="'http://localhost:3000' + product.image[0]"
+      class="img-thumbnail w-8/8 h-1"
+      alt="Product Image"
+    />
+    <!-- <img
+      [src]="'http://localhost:3000/uploads/img1.jpg'"
+      class="img-thumbnail w-8/8 h-1"
+      alt="Product Image"
+    /> -->
+    <div class="card-body">
+      <p class="card-shortDesc">{{ product.discription }}</p>
+    </div>
+
+    <button class="view-more-btn items-baseline">View More</button>
+  </div>
+</div>
+
+<!-- main card -->
+<!-- <section class="product" routerLink="'product/' + product._id">
+  <div class="product__photo">
+    <div class="photo-container">
+      <div class="photo-main">
+        <div class="controls">
+          <i class="material-icons">share</i>
+          <i class="material-icons">favorite_border</i>
+        </div>
+        <img [src]="product.image[0]" alt="green apple slice" />
+      </div>
+      <div class="photo-album">
+        <ul>
+          <li>
+            <img [src]="product.image[0]" alt="green apple" />
+          </li>
+          <li>
+            <img [src]="product.image[0]" alt="half apple" />
+          </li>
+          <li>
+            <img [src]="product.image[0]" alt="green apple" />
+          </li>
+          <li>
+            <img [src]="product.image[0]" alt="apple top" />
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="product__info">
+    <div class="title">
+      <h1>{{ product.name }}</h1>
+      <span>COD: 45999</span>
+    </div>
+    <div class="price">
+      R$ <span>{{ product.Price }}</span>
+    </div>
+    <div class="variant">
+      <h3>SELECT A COLOR</h3>
+      <ul>
+        <li>
+          <img [src]="product.image[0]" alt="green apple" />
+        </li>
+        <li>
+          <img [src]="product.image[0]" alt="yellow apple" />
+        </li>
+        <li>
+          <img [src]="product.image[0]" alt="orange apple" />
+        </li>
+        <li>
+          <img [src]="product.image[0]" />
+        </li>
+      </ul>
+    </div>
+    <div class="description">
+      <h3>BENEFITS</h3>
+      <p>{{ product.discription }}</p>
+    </div>
+    <button class="buy--btn">ADD TO CART</button>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Design from
+    <a href="https://dribbble.com/shots/5216438-Daily-UI-012">dribbble shot</a>
+    of <a href="https://dribbble.com/rodrigorramos">Rodrigo Ramos</a>
+  </p>
+</footer> -->

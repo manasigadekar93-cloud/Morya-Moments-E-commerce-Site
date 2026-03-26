@@ -1,0 +1,544 @@
+<!-- @if(product){
+<section class="product">
+  <div class="prod_main">
+    <div class="product__photo">
+      <div class="photo-container">
+        <div class="photo-main">
+          <div class="controls">
+            <i class="material-icons">share</i>
+            <button (click)="addToWishList(product)">
+              @if(isInWishlist(product)){
+              <i class="material-icons favorite">favorite</i>
+              }@else {
+              <i class="material-icons fav">favorite_border</i>
+              }
+            </button>
+          </div>
+          <div class="img-main">
+            <img [src]="mainImage" alt="ganpati image" />
+          </div>
+        </div>
+
+        <div class="photo-album cusror-pointer">
+          <ul>
+            @for (url of product.image; track $index) {
+            <li>
+              <img
+                [src]="url"
+                alt="Ganpati image"
+                (click)="changeImages(url)"
+              />
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="product-actions">
+      <button class="btn-add-to-cart" (click)="addToCart(product)">
+        @if(isProductInCart(product._id!)){
+        <i class="fa-solid fa-cart-shopping"></i>Remove From Cart }@else {
+        <i class="fa-solid fa-cart-shopping"></i>Add to Cart }
+      </button>
+      <button class="btn-buy-now">
+        <i class="fa-solid fa-angles-right"></i>Buy Now
+      </button>
+    </div>
+    <div class="flex-1 mt-10">
+      <p class="ml-8 text-gray-700 text-2xl">Similar Products</p>
+      <div class="flex flex-wrap gap-2">
+        @for (product of similarProduct; track $index) {
+
+        <app-product-card-main [product]="product"></app-product-card-main>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="product__info">
+    <div class="title p-6 bg-white shadow-md rounded-lg">
+      <h1>{{ product.name }}</h1>
+      <span>{{ product.discription }}</span>
+    </div>
+    <div class="price1 p-6 bg-white shadow-md rounded-lg">
+      <h6 class="priceHead">Special Price</h6>
+      <div class="price-span">
+        <h5 class="original-price">₹{{ sellingPrice }}</h5>
+        <h6 class="price">₹{{ product.Price }}</h6>
+        <h6 class="discount">{{ product.Discount }}% off</h6>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto bg-white shadow-md p-6 rounded-lg mt-4">
+      <h2 class="text-2xl font-semibold border-b pb-2">Product Details</h2>
+
+      <div class="mt-4">
+        <h3 class="text-xl font-medium text-gray-700">General</h3>
+
+        <div class="grid grid-cols-2 gap-4 mt-3">
+          <div class="text-gray-500">Model Name</div>
+          <div class="text-gray-800 font-medium">{{ product.name }}</div>
+
+          <div class="text-gray-500">Model Id</div>
+          <div class="text-gray-800 font-medium">{{ product.prodId }}</div>
+
+          <div class="text-gray-500">Size</div>
+          <div class="text-gray-800 font-medium">{{ product.id_size }}</div>
+
+          <div class="text-gray-500">Dhotar Color</div>
+          <div class="text-gray-800 font-medium">{{ product.DhotarColor }}</div>
+
+          <div class="text-gray-500">Uparn Color</div>
+          <div class="text-gray-800 font-medium">{{ product.UparnColor }}</div>
+
+          <div class="text-gray-500">Details</div>
+          <div class="text-gray-800 font-medium">
+            {{ product.longDescription }}
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+<!-- customer review -->
+<!-- <div class="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg mt-4">
+      <h2 class="text-2xl font-medium mb-4">Customer Reviews</h2>
+
+      <div class="space-y-4">
+        <div class="border p-4 rounded-lg">
+          <div class="flex items-center justify-between">
+            <h3 class="font-medium">John Doe</h3>
+            <div class="flex text-yellow-500">★★★★☆</div>
+          </div>
+          <p class="text-gray-600 mt-2">
+            Great product! Really happy with the quality and fast shipping.
+          </p>
+        </div>
+
+        <div class="border p-4 rounded-lg">
+          <div class="flex items-center justify-between">
+            <h3 class="font-medium">Jane Smith</h3>
+            <div class="flex text-yellow-500">★★★★★</div>
+          </div>
+          <p class="text-gray-600 mt-2">
+            Amazing! Worth every penny. Will definitely buy again.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="text-lg font-semibold mb-2">Leave a Review</h3>
+        <form class="space-y-4" [formGroup]="reviewForm">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700"
+              >Your Name</label
+            >
+            <input
+              type="text"
+              formControlName="name"
+              id="name"
+              class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-blue-300"
+            />
+          </div>
+
+          <div>
+            <label for="rating" class="block text-sm font-medium text-gray-700"
+              >Rating</label
+            >
+            <select
+              id="rating"
+              class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-blue-300 text-yellow-500"
+            >
+              <option
+                value="5"
+                class="text-yellow-500"
+                formControlName="rating"
+              >
+                ★★★★★ - Excellent
+              </option>
+              <option
+                value="4"
+                class="text-yellow-500"
+                formControlName="rating"
+              >
+                ★★★★☆ - Very Good
+              </option>
+              <option
+                value="3"
+                class="text-yellow-500"
+                formControlName="rating"
+              >
+                ★★★☆☆ - Good
+              </option>
+              <option
+                value="2"
+                class="text-yellow-500"
+                formControlName="rating"
+              >
+                ★★☆☆☆ - Fair
+              </option>
+              <option
+                value="1"
+                class="text-yellow-500"
+                formControlName="rating"
+              >
+                ★☆☆☆☆ - Poor
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label for="review" class="block text-sm font-medium text-gray-700"
+              >Your Review</label
+            >
+            <textarea
+              id="review"
+              rows="4"
+              class="mt-1 block w-full p-2 border rounded-md focus:ring focus:ring-blue-300"
+              formControlName="message"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 transition"
+            (click)="review()"
+          >
+            Submit Review
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+}@else {
+<h3>Loading.......</h3>
+} -->
+
+<!-- NEW -->
+
+@if(product){ @if (orderStep==0) {
+<section class="product">
+  <div class="prod_main">
+    <div class="product__photo">
+      <div class="photo-container">
+        <div class="photo-main">
+          <div class="controls">
+            <i class="material-icons">share</i>
+            <button (click)="addToWishList(product)">
+              @if(isInWishlist(product)){
+              <i class="material-icons favorite">favorite</i>
+              }@else {
+              <i class="material-icons fav">favorite_border</i>
+              }
+            </button>
+          </div>
+          <div class="img-main">
+            <img [src]="mainImage" alt="ganpati image" />
+          </div>
+        </div>
+
+        <div class="photo-album cusror-pointer">
+          <ul>
+            @for (url of product.image; track $index) {
+            <li>
+              <img
+                [src]="'http://localhost:3000' + url"
+                alt="Ganpati image"
+                (click)="changeImages(url)"
+              />
+            </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="product-actions">
+      <!-- <button class="btn-add-to-cart" (click)="addToCart(product)">
+        @if(isProductInCart(product._id!)){
+        <i class="fa-solid fa-cart-shopping"></i>Remove From Cart }@else {
+        <i class="fa-solid fa-cart-shopping"></i>Add to Cart }
+      </button> -->
+      <button
+        class="btn-add-to-cart"
+        [disabled]="+product.stock <= 0"
+        (click)="addToCart(product)"
+      >
+        @if(isProductInCart(product._id!)){
+        <i class="fa-solid fa-cart-shopping"></i>Remove From Cart }@else {
+        <i class="fa-solid fa-cart-shopping"></i>Add to Cart }
+      </button>
+      <!-- <button class="btn-buy-now" (click)="buyNow(product)"> -->
+      <button class="btn-buy-now" (click)="checkout()">
+        <i class="fa-solid fa-angles-right"></i>Buy Now
+      </button>
+    </div>
+    <div class="flex-1 mt-10">
+      <p class="ml-8 text-gray-700 text-2xl">Similar Products</p>
+      <div class="flex flex-wrap gap-2">
+        @for (product of similarProduct; track $index) {
+
+        <app-product-card-main [product]="product"></app-product-card-main>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="product__info">
+    <div class="title p-6 bg-white shadow-md rounded-lg">
+      <h1>{{ product.name }}</h1>
+      <span>{{ product.discription }}</span>
+    </div>
+    <div class="price1 p-6 bg-white shadow-md rounded-lg">
+      <h6 class="priceHead">Special Price</h6>
+      <div class="price-span">
+        <h5 class="original-price">₹{{ sellingPrice }}</h5>
+        <h6 class="price">₹{{ product.Price }}</h6>
+        <h6 class="discount">{{ product.Discount }}% off</h6>
+      </div>
+      @if (product.stock==0) {
+      <p class="text-red-600 text-xl mt-2">out of stock</p>
+      }
+    </div>
+    <div class="max-w-3xl mx-auto bg-white shadow-md p-6 rounded-lg mt-4">
+      <h2 class="text-2xl font-semibold border-b pb-2">Product Details</h2>
+
+      <div class="mt-4">
+        <h3 class="text-xl font-medium text-gray-700">General</h3>
+
+        <div class="grid grid-cols-2 gap-4 mt-3">
+          <div class="text-gray-500">Model Name</div>
+          <div class="text-gray-800 font-medium">{{ product.name }}</div>
+
+          <div class="text-gray-500">Model Id</div>
+          <div class="text-gray-800 font-medium">{{ product.prodId }}</div>
+
+          <div class="text-gray-500">Size</div>
+          <div class="text-gray-800 font-medium">{{ product.id_size }}</div>
+
+          <div class="text-gray-500">Dhotar Color</div>
+          <div class="text-gray-800 font-medium">{{ product.DhotarColor }}</div>
+
+          <div class="text-gray-500">Uparn Color</div>
+          <div class="text-gray-800 font-medium">{{ product.UparnColor }}</div>
+
+          <div class="text-gray-500">Details</div>
+          <div class="text-gray-800 font-medium">
+            {{ product.longDescription }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- customer review -->
+    <div class="max-w-3xl mx-auto p-6 bg-white shadow-md rounded-lg mt-4">
+      <!-- <app-review></app-review> -->
+
+      <app-review></app-review>
+    </div>
+  </div>
+</section>
+}@else if (orderStep==1) {
+<div class="flex">
+  <div class="ms-5 m-3 w-50">
+    <h4 class="add-head mb-4">Enter shipping address</h4>
+    <!-- <div class="card ms-5 m-3 w-50 p-3"> -->
+    <div class="card add-card bg-white">
+      <div class="row mx-auto">
+        <form class="row g-3" [formGroup]="addressForm">
+          <div class="col-md-12">
+            <label for="inputfname" class="form-label add-info"
+              >Full Name
+            </label>
+            <input
+              type="text"
+              formControlName="name"
+              class="form-control add-input"
+              id="inputfname"
+              required
+            />
+            <div class="invalid-feedback">Enter yor name plz...</div>
+          </div>
+          <div class="col-md-12">
+            <label for="inputmonumber" class="form-label">Mobile number</label>
+            <input
+              type="text"
+              formControlName="mobileNo"
+              class="form-control add-input"
+              id="inputmonumber"
+              required
+            />
+            <div class="invalid-feedback">Please enter your mobile number.</div>
+          </div>
+          <div class="col-12">
+            <label for="inputAddress" class="form-label">Address</label>
+            <input
+              type="text"
+              formControlName="address1"
+              class="form-control add-input"
+              id="inputAddress"
+              placeholder="1234 Main St"
+              required
+            />
+            <div class="invalid-feedback">Please give your address.</div>
+          </div>
+          <div class="col-12">
+            <label for="inputAddress2" class="form-label">Address 2</label>
+            <input
+              type="text"
+              formControlName="address2"
+              class="form-control add-input"
+              id="inputAddress2"
+              placeholder="Apartment, studio, or floor"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="inputCity" class="form-label">City</label>
+            <input
+              type="text"
+              formControlName="city"
+              class="form-control add-input"
+              id="inputCity"
+            />
+          </div>
+          <div class="col-md-4">
+            <label for="inputZip" class="form-label">Pincode</label>
+            <input
+              type="text"
+              formControlName="pincode"
+              class="form-control add-input"
+              id="inputZip"
+              required
+            />
+            <div class="invalid-feedback">Please provive valid pin.</div>
+          </div>
+
+          <div class="col-12 flex">
+            <button
+              type="submit"
+              class="w-auto m-auto mb-4 bg-gradient-to-r from-[#ffa500] to-[#fbcf5b] text-white p-2 rounded-lg text-lg hover:from-[#fbcf5b] hover:to-[#ffa500] border border-white-100"
+              (click)="addAddress()"
+            >
+              Use this address
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- for payment -->
+  <div class="border ml-32 mt-16 px-4 rounded-lg bg-white shadow-lg">
+    <div class="mt-6">
+      <h2 class="text-xl font-semibold">Price Details</h2>
+      <div class="mt-4">
+        <p class="flex justify-between">
+          <span>Total Product Price</span
+          ><span>&#8377;{{ totalOriginalAmt }}</span>
+        </p>
+        <p class="flex justify-between text-green-600">
+          <span>Total Discounts</span
+          ><span>- &#8377;{{ totalOriginalDisc }}</span>
+        </p>
+      </div>
+      <hr class="my-4" />
+      <p class="flex justify-between font-semibold text-lg">
+        Order Total <span>&#8377;{{ totalAmount }}</span>
+      </p>
+    </div>
+
+    <!-- Checkout Button -->
+    <div class="mt-6">
+      <p class="bg-green-100 text-green-700 p-2 rounded-lg text-center">
+        ✅ Yay! Your total discount is &#8377;{{ totalOriginalDisc }}
+      </p>
+      <div class="text-gray-600 text-md text-center mt-2">
+        <p>Thank you for Shopping...</p>
+        <p>click on 'Buy More' for more products</p>
+      </div>
+      <button
+        routerLink="/product"
+        class="w-full bg-gradient-to-r from-[#fbcf5b] to-[#ffa500e8] text-white py-2 rounded-lg text-lg mt-4 mb-2 hover:from-[#ffa500] hover:to-[#fbcf5b]"
+      >
+        Buy More
+      </button>
+    </div>
+  </div>
+</div>
+}@else if (orderStep==2) {
+<!-- <div class="ms-5 m-3 w-50 p-3"> -->
+<div class="flex">
+  <div class="ms-5 m-3 w-50">
+    <div
+      class="border p-6 rounded-lg shadow-md max-w-md bg-white add-card mb-0"
+    >
+      <h2 class="text-2xl font-semibold mb-4">Choose Payment Method</h2>
+      <form [formGroup]="paymentForm">
+        <label class="flex items-center space-x-2 gap-4 my-4">
+          <input
+            type="radio"
+            formControlName="paymentMethod"
+            value="cash"
+            class="mr-2"
+          />
+          Cash on Delivery/Pay on Delivery
+        </label>
+
+        <label class="flex items-center space-x-2 gap-4 my-4">
+          <input
+            type="radio"
+            formControlName="paymentMethod"
+            value="razorpay"
+            class="mr-2"
+          />
+          Razorpay
+        </label>
+        <button
+          (click)="makePayment()"
+          class="w-auto m-auto mb-4 bg-gradient-to-r from-[#ffa500] to-[#fbcf5b] text-black p-2 rounded-lg text-md hover:from-[#fbcf5b] hover:to-[#ffa500] border border-white-100"
+        >
+          Use this payment method
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- for payment -->
+  <div class="border ml-32 px-4 rounded-lg bg-white shadow-lg">
+    <div class="mt-6">
+      <h2 class="text-xl font-semibold">Price Details</h2>
+      <div class="mt-4">
+        <p class="flex justify-between">
+          <span>Total Product Price</span
+          ><span>&#8377;{{ totalOriginalAmt }}</span>
+        </p>
+        <p class="flex justify-between text-green-600">
+          <span>Total Discounts</span
+          ><span>- &#8377;{{ totalOriginalDisc }}</span>
+        </p>
+      </div>
+      <hr class="my-4" />
+      <p class="flex justify-between font-semibold text-lg">
+        Order Total <span>&#8377;{{ totalAmount }}</span>
+      </p>
+    </div>
+
+    <!-- Checkout Button -->
+    <div class="mt-6">
+      <p class="bg-green-100 text-green-700 p-2 rounded-lg text-center">
+        ✅ Yay! Your total discount is &#8377;{{ totalOriginalDisc }}
+      </p>
+      <div class="text-gray-600 text-md text-center mt-2">
+        <p>Thank you for Shopping...</p>
+        <p>click on 'Buy More' for more products</p>
+      </div>
+      <button
+        routerLink="/product"
+        class="w-full bg-gradient-to-r from-[#fbcf5b] to-[#ffa500e8] text-white py-2 rounded-lg text-lg mt-4 mb-2 hover:from-[#ffa500] hover:to-[#fbcf5b]"
+      >
+        Buy More
+      </button>
+    </div>
+  </div>
+</div>
+<!-- </div> -->
+} }@else {
+<h3>Loading.......</h3>
+}

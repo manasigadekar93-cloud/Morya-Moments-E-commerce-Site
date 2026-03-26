@@ -1,0 +1,40 @@
+div.primaryNavigation select {
+  list-style: none;
+  border-left: 2px solid #ffab2e;
+  padding: 0 30px;
+  text-decoration: none;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.829);
+}
+
+.category {
+  border: 1px solid rgb(220, 220, 220);
+  padding: 8px;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+div.primaryNavigation select:hover {
+  cursor: pointer;
+}
+
+div.primaryNavigation select option {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+div.primaryNavigation option {
+  /* color: #ffa500e8; */
+  font-weight: lighter;
+  color: black;
+  border: none;
+}
+
+div.primaryNavigation option:hover {
+  background-color: black;
+}
+
+.category p {
+  font-size: large;
+}

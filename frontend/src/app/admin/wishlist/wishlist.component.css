@@ -1,0 +1,31 @@
+.delete-btn i {
+    color: rgb(127, 127, 127);
+}
+
+.add-cart {
+    background-color: #23c483;
+}
+
+.price-span {
+    /* display: flex;
+    justify-content: space-between; */
+    padding: 0.5em 0em;
+}
+
+.price {
+    color: rgba(137, 137, 137, 0.845);
+    text-decoration: line-through;
+}
+
+.discount {
+    color: #388e3c;
+}
+
+.shopping-btn {
+    background-color: #23c483;
+    text-decoration: none;
+}
+
+.shopping-btn:hover {
+    background-color: #00bd72;
+}

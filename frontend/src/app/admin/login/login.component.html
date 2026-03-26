@@ -1,0 +1,56 @@
+<div class="container signup-main">
+  <div class="row">
+    <div
+      class="col-4 singup-side shadow-[1px_1px_20px_2px_#0000006b] flex items-center justify-center overflow-hidden rounded-[15px]"
+    >
+      <img src="assets/images/login.jpg" alt="" class="fit-image" />
+    </div>
+
+    <div class="card col-8 mx-auto card-style">
+      <h1 class="mx-auto signup-head">Log In</h1>
+      <form [formGroup]="loginform" class="row g-3">
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="email"
+                  formControlName="email"
+                  id="email"
+                  placeholder="email"
+                  required
+                />
+                <label for="email">Email</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="password"
+                  formControlName="password"
+                  id="password"
+                  placeholder="password"
+                  required
+                />
+                <label for="password">Password</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3 mx-auto">
+          <button class="view-more-btn" (click)="login()">LogIn</button>
+        </div>
+        <span class="login-creat">
+          <p>don't have account?</p>
+          <a routerLink="/register">Creat account</a>
+        </span>
+      </form>
+    </div>
+  </div>
+</div>

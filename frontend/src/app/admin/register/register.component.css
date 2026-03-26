@@ -1,0 +1,170 @@
+.signup-main{
+    width: 50%;
+    margin-top: 10vh;
+  }
+  .card-style{
+      box-shadow: 1px 1px 20px 2px #0000006b;
+  }
+  .signup-side{
+    margin-right: 0%;
+  }
+  .signup-head{
+      padding: 15px;
+      color: #ff9a00ba;
+      text-shadow: -1px 3px 2px rgb(0 0 0 / 29%);
+  }
+
+  .btn {
+      background-color: #ff9a00ba;
+      color: black;
+      box-shadow: 2px 5px 10px 0px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgb(52, 52, 52);
+      margin-bottom: 15px;
+    }
+    .btn:hover{
+      background-color:rgb(243, 243, 243);
+    }
+    
+    .login-container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .login-form h2 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .input-group {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    
+    .input-group input {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      outline: none;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      background: none;
+    }
+    
+    .input-group input:focus {
+      border-bottom: 2px solid #474747;
+    }
+    
+    .input-group input::placeholder {
+      color: transparent;
+    }
+    
+    .input-group label {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      font-size: 1rem;
+      color: #aaa;
+      transform: translateY(-50%);
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -10px;
+      font-size: 0.85rem;
+      color: #2e2e2edd;
+    }
+    
+    .view-more-btn {
+        margin: 1em auto;
+        padding: 1em 3em;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+        font-weight: 500;
+        color: #000;
+        background-color: #ffffff;
+        border:1px solid #ff9a00ba;
+        border-radius: 45px;
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease 0s;
+        cursor: pointer;
+        outline:black;
+      }
+      
+      .view-more-btn:hover {
+        background-color: #ff9a00ba;
+        box-shadow: 0px 15px 20px rgba(255, 163, 58, 0.4);
+        color: #fff;
+        transform: translateY(-7px);
+      }
+      
+      .view-more-btn:active {
+        transform: translateY(-1px);
+    }
+
+
+
+    .radio-l{
+      color: #818181dd;
+      /* color: red; */
+    }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 15px;
+
+  }
+
+  .radio-label {
+      position: relative;
+      padding-left: 30px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #474747;
+  }
+
+  .radio-label input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+  }
+
+  .custom-radio {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 17px;
+      width: 17px;
+      background-color: #fff;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      transition: 0.3s;
+  }
+
+  .radio-label input:checked~.custom-radio {
+      border-color: #efb524;
+      background-color: #efb524;
+  }
+
+  .custom-radio::after {
+      content: "";
+      position: absolute;
+      display: none;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      border-radius: 50%;
+  }
+
+  .radio-label input:checked~.custom-radio::after {
+      display: block;
+  }

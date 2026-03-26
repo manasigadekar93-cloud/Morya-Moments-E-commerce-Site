@@ -1,0 +1,92 @@
+<div class="flex">
+  <app-all-reports></app-all-reports>
+  <div class="mx-auto my-4">
+    <div class="mx-auto">
+      <span class="text-3xl mx-auto">📊 Selling Report</span>
+    </div>
+    <div>
+      <table
+        *ngIf="orders.length > 0; else noData"
+        class="border border-gray-800 bg-gray-100"
+      >
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="border border-gray-800 py-2 px-2">User Name</th>
+            <!-- <th>Email</th> -->
+            <!-- <th>Mobile No</th> -->
+            <th class="border border-gray-800 py-2 px-2">Order Date</th>
+            <th class="border border-gray-800 py-2 px-2">Status</th>
+            <th class="border border-gray-800 py-2 px-2">Payment Type</th>
+            <th class="border border-gray-800 py-2 px-2">
+              <tr>
+                <th class="border border-gray-800 py-2 px-2">Item Name</th>
+                <th class="border border-gray-800 py-2 px-2">Quantity</th>
+                <th class="border border-gray-800 py-2 px-2">Price</th>
+              </tr>
+            </th>
+            <th>Total Order Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <!-- <td>{{ order.userName || "N/A" }}</td> -->
+            <td class="border border-gray-700 py-2 px-2">
+              {{ order.userName ? order.userName : "No Name" }}
+            </td>
+            <!-- <td>{{ order.userEmail || "N/A" }}</td> -->
+            <!-- <td>{{ order.userMobile || "N/A" }}</td> -->
+            <td class="border border-gray-700 py-2 px-2">
+              {{ order.date | date : "yyyy-MM-dd" }}
+            </td>
+            <td class="border border-gray-700 py-2 px-2">
+              {{ order.status }}
+            </td>
+            <td class="border border-gray-700 py-2 px-2">
+              {{ order.paymentType }}
+            </td>
+
+            <!-- <td
+                *ngIf="order.items.length > 0"
+                class="border border-gray-700 py-2 px-2"
+              >
+                <tr *ngFor="let item of order.items">
+                  <td class="border border-gray-700 py-2 px-2">
+                    {{ item.itemName }}
+                  </td>
+                  <td class="border border-gray-700 py-2 px-2">
+                    {{ item.quantity }}
+                  </td>
+                  <td class="border border-gray-700 py-2 px-2">
+                    ₹{{ item.price }}
+                  </td>
+                </tr>
+              </td> -->
+
+            <td class="border border-gray-700 py-2 px-2">
+              <ul *ngIf="order.items.length > 0">
+                <li *ngFor="let item of order.items">
+                  {{ item.itemName }} : {{ item.quantity }} x ₹{{
+                    item.price
+                  }}
+                  = ₹{{ item.totalPrice }}
+                </li>
+              </ul>
+            </td>
+            <td>₹{{ order.totalOrderPrice }}</td>
+          </tr>
+          <!-- ✅ Total Sales Row -->
+          <tr>
+            <td colspan="5"><strong>Total Sales:</strong></td>
+            <td class="border border-gray-700 py-2 px-2">
+              <strong>₹{{ totalSales }}</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noData>
+        <p>No orders found.</p>
+      </ng-template>
+    </div>
+  </div>
+</div>

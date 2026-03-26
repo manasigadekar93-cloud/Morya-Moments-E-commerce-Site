@@ -1,0 +1,258 @@
+img {
+  /* max-width: 100%; */
+  filter: drop-shadow(1px 1px 3px #a6a6a6);
+  object-fit: fill;
+
+}
+
+/* ----- Product Section ----- */
+
+.product {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  margin: auto;
+  /* background-color: white; */
+  border-radius: 5px;
+}
+
+/* img height width */
+.img-main {
+  width: 80%;
+  height: 100%;
+  margin: 1em auto;
+}
+
+.photo-main img {
+  position: relative;
+  height: 20em;
+  width: 50em;
+  /* left: -3.5em; */
+  /* top: 2em; */
+  /* max-width: 110%; */
+  filter: drop-shadow(1px 20px 10px rgba(0, 0, 0, 0.3));
+}
+
+
+/* ----- Photo Section ----- */
+.product__photo {
+  width: 50vw;
+  height: 80vh;
+}
+
+.photo-container {
+  margin: 2%;
+  display: grid;
+  grid-template-rows: 1fr;
+  width: 90%;
+  height: 90%;
+  border-radius: 6px;
+  box-shadow: 4px 4px 25px -2px rgba(0, 0, 0, 0.3);
+}
+
+.photo-main {
+  /* width: 100%;
+  height: 100%; */
+  border-radius: 6px 6px 0 0;
+  background-color: #ffcb3c;
+  background: radial-gradient(#f8e29e, #ffa600c4);
+  padding-bottom: 2rem;
+}
+
+.photo-main .controls {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8em;
+  color: #fff;
+}
+
+.photo-main .controls i {
+  cursor: pointer;
+}
+
+.favorite {
+  color: #ff1414bf;
+  /* border: 0.5px solid #535353d6; */
+}
+
+.fav:hover {
+  color: red;
+}
+
+.photo-album {
+  padding: 0.7em 1em;
+  border-radius: 0 0 6px 6px;
+  background-color: #fff;
+  box-shadow: 4px 4px 25px -2px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.photo-album ul {
+  display: flex;
+  justify-content: space-around;
+}
+
+.photo-album li {
+  float: left;
+  width: 55px;
+  height: 55px;
+  padding: 7px;
+  border: 2px solid #a6a6a6;
+  border-radius: 3px;
+  /* object-fit: cover; */
+}
+
+.photo-album li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Ensures image fills the space without distortion */
+}
+
+.product-actions {
+  width: 50vw;
+  border-radius: 0 0 6px 6px;
+  /* background-color: #fff; */
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2em;
+  margin: 1em;
+}
+
+.product-actions button {
+  /* padding: 0.7em 2.5em; */
+  border: 1px solid #505050;
+  margin-top: 2%;
+  border-radius: 6px;
+  box-shadow: rgba(0, 0, 0, 0.3) 4px 4px 10px 0px;
+  font-weight: 900;
+  width: 15vw;
+  height: 8vh;
+}
+
+.product-actions i {
+  padding-right: 1rem;
+}
+
+.btn-add-to-cart {
+  background-color: white;
+  color: #23c483;
+}
+
+.btn-buy-now {
+  background-color: #23c483;
+  color: white;
+  margin-right: 4rem;
+}
+
+
+.price-span {
+  display: flex;
+  /* justify-content: space-between; */
+  /* padding: 0.5em 0em; */
+}
+
+.priceHead {
+  color: #388e3c;
+  font-size: larger;
+}
+
+.price {
+  color: rgba(137, 137, 137, 0.845);
+  /* padding-left: 4%; */
+  text-decoration: line-through;
+  /* padding-top: 1%; */
+}
+
+.price1 {
+  padding-top: 1%;
+  padding: 1em;
+  /* border: 1px solid rgba(103, 103, 103, 0.315); */
+  border-radius: 5px;
+  margin-top: 1em;
+  color: #4c4c4c;
+}
+
+.price1 h5 {
+  margin-right: 1rem;
+  font-size: 1.5rem;
+}
+
+.discount,
+h6 {
+  padding-top: 1%;
+  font-size: 1.2rem;
+  color: #388e3c;
+  margin-right: 1rem;
+}
+
+/* ----- Informations Section ----- */
+.product__info {
+  padding: 0.8em 0;
+}
+
+.title {
+  padding: 1em;
+  /* border: 1px solid rgba(103, 103, 103, 0.315); */
+  border-radius: 5px;
+}
+
+.title h1 {
+  /* margin-bottom: 0.1em; */
+  color: #4c4c4c;
+  font-size: 1.5em;
+  font-weight: 900;
+}
+
+.title span {
+  margin-top: 500rem;
+  /* padding-top: 50rem; */
+  font-size: 1.2rem;
+  color: #a6a6a6;
+}
+
+.prod-details {
+  padding: 1em;
+  border: 1px solid rgba(103, 103, 103, 0.315);
+  border-radius: 5px;
+  margin-top: 1em;
+}
+
+/* for address */
+.add-card {
+  box-shadow: 0px 0px 5px 0px rgb(0 0 0 / 23%);
+}
+
+.add-head {
+  color: #2e2e2e;
+}
+
+.add-info {
+  color: black;
+}
+
+.form-label {
+  color: black;
+}
+
+.add-input,
+textarea {
+  box-shadow: inset 2px 2px 5px 0px rgb(0 0 0 / 23%);
+}
+
+.btn {
+  background-color: #ff9a00ba;
+}
+
+.dcolor {
+  padding-left: 20%;
+}
+
+.form-btn {
+  box-shadow: 2px 2px 5px 0px rgb(0 0 0 / 23%);
+  border: 1px solid rgb(165, 165, 165);
+  margin-bottom: 5%;
+}
+
+.payment {
+  padding-left: 8%;
+}

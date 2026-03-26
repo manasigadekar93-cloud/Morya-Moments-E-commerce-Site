@@ -1,0 +1,68 @@
+<h3>Profile</h3>
+<p>{{ authService.userName }}</p>
+<div class="line1"></div>
+<div class="main font-light">
+  <div class="first">
+    <li>
+      <a
+        routerLink="/orders"
+        class="text-black no-underline font-light w-10 h-5 text-2xl"
+        >Orders</a
+      >
+    </li>
+    <!-- <li>orders</li> -->
+    <div class="line"></div>
+    <li>
+      <a
+        routerLink="/wishlists"
+        class="text-black no-underline font-light text-2xl"
+        >Whishlist</a
+      >
+    </li>
+    <div class="line"></div>
+    <a routerLink="/profile" class="text-black no-underline font-light text-2xl"
+      ><li>Profile</li></a
+    >
+  </div>
+  <div class="second bg-white shadow-lg rounded-2xl mb-8">
+    <div class="tab">
+      <!-- <h2>profile Details</h2> -->
+      <table>
+        <th>
+          <h2>Profile Details</h2>
+        </th>
+        <th></th>
+        <tr>
+          <td>Full Name</td>
+          <td>{{ authService.fullName }}</td>
+        </tr>
+        <tr>
+          <td>mobile no</td>
+          <td>{{ authService.mobileNo }}</td>
+        </tr>
+        <tr>
+          <td>Email ID</td>
+          <td>{{ authService.userEmail }}</td>
+        </tr>
+        <tr>
+          <td>Gender</td>
+          <td>{{ authService.gender }}</td>
+        </tr>
+        <tr>
+          <td>City</td>
+          <td>{{ authService.city }}</td>
+        </tr>
+        <!-- <tr>
+              <td>Date Of Birth</td>
+              <td>{{ authService.city }}</td>
+            </tr> -->
+      </table>
+
+      <!-- <div class="button-container">
+        <button class="hover-button" [routerLink]="'profile/' + user._id">
+          EDIT
+        </button>
+      </div> -->
+    </div>
+  </div>
+</div>

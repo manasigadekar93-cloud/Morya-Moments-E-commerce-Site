@@ -1,0 +1,189 @@
+<!-- <div class="flex">
+  <app-all-reports></app-all-reports>
+
+  <div class="mx-auto my-4">
+    <div class="mx-auto">
+      <span class="text-3xl mx-auto">Customer Report</span>
+    </div>
+    <div class="my-4 flex gap-4">
+      <div>
+        <div>
+          <label>Category:</label>
+          <input
+            type="text"
+            [(ngModel)]="filters.category"
+            (input)="onFilterChange()"
+            placeholder="Enter category"
+          />
+
+          <label>Dhotar Color:</label>
+          <input
+            type="text"
+            [(ngModel)]="filters.DhotarColor"
+            (input)="onFilterChange()"
+            placeholder="Enter Dhotar color"
+          />
+
+          <label>Uparn Color:</label>
+          <input
+            type="text"
+            [(ngModel)]="filters.UparnColor"
+            (input)="onFilterChange()"
+            placeholder="Enter Uparn color"
+          />
+
+          <label>Min Price:</label>
+          <input
+            type="number"
+            [(ngModel)]="filters.minPrice"
+            (input)="onFilterChange()"
+            placeholder="Min Price"
+          />
+
+          <label>Max Price:</label>
+          <input
+            type="number"
+            [(ngModel)]="filters.maxPrice"
+            (input)="onFilterChange()"
+            placeholder="Max Price"
+          />
+
+          <label>New Model:</label>
+          <select [(ngModel)]="filters.isNewModel" (change)="onFilterChange()">
+            <option value="">All</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <table class="border border-gray-800 bg-gray-100">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="border border-gray-800 py-2 px-2">Product ID</th>
+          <th class="border border-gray-800 py-2 px-2">Name</th>
+          <th class="border border-gray-800 py-2 px-2">Category</th>
+          <th class="border border-gray-800 py-2 px-2">Price</th>
+          <th class="border border-gray-800 py-2 px-2">Dhotar Color</th>
+          <th class="border border-gray-800 py-2 px-2">Uparn Color</th>
+          <th class="border border-gray-800 py-2 px-2">Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td class="border border-gray-700 py-2 px-2">{{ product.prodId }}</td>
+          <td class="border border-gray-700 py-2 px-2">{{ product.name }}</td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ product.category }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">{{ product.Price }}</td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ product.DhotarColor }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ product.UparnColor }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">{{ product.stock }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> -->
+
+<div class="flex">
+  <app-all-reports></app-all-reports>
+  <div class="mx-auto my-4">
+    <div class="mx-auto">
+      <span class="text-3xl mx-auto">Product Report</span>
+    </div>
+    <div>
+      <div class="my-4 flex gap-4">
+        <label>Product Id :</label>
+        <input
+          type="text"
+          [(ngModel)]="filters.prodId"
+          (input)="onFilterChange()"
+          placeholder="Enter Product Id"
+          class="border border-black-800 rounded-lg py-1"
+        />
+
+        <label>New Model:</label>
+        <select
+          [(ngModel)]="filters.isNewModel"
+          (change)="onFilterChange()"
+          class="border border-black-800 rounded-lg py-1"
+        >
+          <option value="">All</option>
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+      <div class="my-4 flex gap-4">
+        <label>Dhotar Color:</label>
+        <input
+          type="text"
+          [(ngModel)]="filters.DhotarColor"
+          (input)="onFilterChange()"
+          placeholder="Enter Dhotar color"
+          class="border border-black-800 rounded-lg py-1"
+        />
+
+        <label>Uparn Color:</label>
+        <input
+          type="text"
+          [(ngModel)]="filters.UparnColor"
+          (input)="onFilterChange()"
+          placeholder="Enter Uparn color"
+          class="border border-black-800 rounded-lg py-1"
+        />
+      </div>
+      <div class="my-4 flex gap-4">
+        <label>Min Price:</label>
+        <input
+          type="number"
+          [(ngModel)]="filters.minPrice"
+          (input)="onFilterChange()"
+          placeholder="Min Price"
+          class="border border-black-800 rounded-lg py-1"
+        />
+
+        <label>Max Price:</label>
+        <input
+          type="number"
+          [(ngModel)]="filters.maxPrice"
+          (input)="onFilterChange()"
+          placeholder="Max Price"
+          class="border border-black-800 rounded-lg py-1"
+        />
+      </div>
+    </div>
+
+    <table class="border border-gray-800 bg-gray-100 mx-auto">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="border border-gray-800 py-2 px-2">Product ID</th>
+          <th class="border border-gray-800 py-2 px-2">Name</th>
+          <th class="border border-gray-800 py-2 px-2">Price</th>
+          <th class="border border-gray-800 py-2 px-2">Dhotar Color</th>
+          <th class="border border-gray-800 py-2 px-2">Uparn Color</th>
+          <th class="border border-gray-800 py-2 px-2">Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td class="border border-gray-700 py-2 px-2">{{ product.prodId }}</td>
+          <td class="border border-gray-700 py-2 px-2">{{ product.name }}</td>
+          <td class="border border-gray-700 py-2 px-2">{{ product.Price }}</td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ product.DhotarColor }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">
+            {{ product.UparnColor }}
+          </td>
+          <td class="border border-gray-700 py-2 px-2">{{ product.stock }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div class="px-20 mt-10">
+  <div class="flex justify-between mb-2">
+    <h1 class="text-2xl font-bold">Manage Product</h1>
+    <button
+      mat-raised-button
+      color="primary"
+      class="mr-4"
+      routerLink="/admin/products/add"
+    >
+      Add New Product
+    </button>
+  </div>
+  <div class="shadow mb-8">
+    <mat-form-field class="w-full">
+      <mat-label>Filter</mat-label>
+      <input
+        matInput
+        (keyup)="applyFilter($event)"
+        placeholder="Search"
+        #input
+      />
+    </mat-form-field>
+
+    <table mat-table [dataSource]="dataSource" matSort>
+      <!-- ID Column -->
+      <!-- <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+        <td mat-cell *matCellDef="let row">{{ row._id }}</td>
+      </ng-container> -->
+
+      <!-- ProdID Column -->
+      <ng-container matColumnDef="prodId">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Idol ID</th>
+        <td mat-cell *matCellDef="let row">{{ row.prodId }}</td>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+        <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+      </ng-container>
+
+      <!-- id_size Column -->
+      <ng-container matColumnDef="id_size">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Size</th>
+        <td mat-cell *matCellDef="let row">{{ row.id_size }}</td>
+      </ng-container>
+
+      <!-- dhotar color Column -->
+      <ng-container matColumnDef="DhotarColor">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Dhotar Color</th>
+        <td mat-cell *matCellDef="let row">{{ row.DhotarColor }}</td>
+      </ng-container>
+
+      <!-- uparn color Column -->
+      <ng-container matColumnDef="UparnColor">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Uparn Color</th>
+        <td mat-cell *matCellDef="let row">{{ row.UparnColor }}</td>
+      </ng-container>
+
+      <!-- Price Column -->
+      <ng-container matColumnDef="Price">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Price</th>
+        <td mat-cell *matCellDef="let row">{{ row.Price }}</td>
+      </ng-container>
+
+      <!-- Discount Column -->
+      <ng-container matColumnDef="Discount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Discount</th>
+        <td mat-cell *matCellDef="let row">{{ row.Discount }}</td>
+      </ng-container>
+
+      <!-- discription Column -->
+      <ng-container matColumnDef="discription">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Discription</th>
+        <td mat-cell *matCellDef="let row">{{ row.discription }}</td>
+      </ng-container>
+
+      <!-- stock Column -->
+      <ng-container matColumnDef="stock">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Stock</th>
+        <td mat-cell *matCellDef="let row">{{ row.stock }}</td>
+      </ng-container>
+
+      <!-- action Column -->
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Action</th>
+        <td mat-cell *matCellDef="let row">
+          <div class="example-button-container flex justify-between gap-4">
+            <div>
+              <button
+                mat-fab
+                aria-label="Example icon button with a edit icon"
+                class="delbtn"
+                [routerLink]="'/admin/products/' + row._id"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+            <div>
+              <button
+                mat-fab
+                aria-label="Example icon button with a delete icon"
+                class="delbtn"
+                (click)="delete(row._id)"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+          <!-- <button
+            mat-raised-button
+            color="warn"
+            class="me-2"
+            (click)="delete(row._id)"
+          >
+            Delete
+          </button> -->
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <!-- Row shown when there is no matching data. -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4">
+          No data matching the filter "{{ input.value }}"
+        </td>
+      </tr>
+    </table>
+
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25, 100]"
+      aria-label="Select"
+    ></mat-paginator>
+  </div>
+</div>

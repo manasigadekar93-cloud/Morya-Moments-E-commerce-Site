@@ -1,0 +1,11 @@
+<app-slider></app-slider>
+
+<div class="mx-auto ms-5">
+  <h4 class="text-2xxl font-bold text-center my-4">New Idols</h4>
+  <div class="flex flex-wrap gap-2">
+    @for (product of newProduct; track $index) {
+
+    <app-product-card [product]="product"> </app-product-card>
+    }
+  </div>
+</div>

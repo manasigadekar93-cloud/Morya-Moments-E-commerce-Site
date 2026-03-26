@@ -1,0 +1,179 @@
+<div class="container signup-main">
+  <div class="row">
+    <div
+      class="col-4 singup-side"
+      style="
+        background-color: #ff9a00ba;
+        box-shadow: 1px 1px 20px 2px #0000006b;
+      "
+    >
+      <!-- <img src="assets/img.jpg" alt="" /> -->
+    </div>
+
+    <div class="card col-8 mx-auto card-style">
+      <h1 class="mx-auto signup-head">Create Account</h1>
+      <form [formGroup]="registerForm" class="row g-3">
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="text"
+                  formControlName="name"
+                  id="name"
+                  placeholder="name"
+                />
+                <label for="username">User Name</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="text"
+                  formControlName="fullName"
+                  id="fullname"
+                  placeholder="Full Name"
+                />
+                <label for="fullname">Full Name</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="email"
+                  formControlName="email"
+                />
+                <label for="email">Email</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="password"
+                  formControlName="password"
+                />
+                <label for="password">Password</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="mobileNo"
+                  placeholder="Modile Number"
+                  formControlName="mobileNo"
+                />
+                <label for="mobileNo">Mobile Number</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="address"
+                  placeholder="city"
+                  formControlName="city"
+                />
+                <label for="address">City</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12 mx-auto">
+          <div class="row mx-auto">
+            <!-- <div class="input-group"> -->
+            <label for="gender" class="radio-l">Gender</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input
+                  type="radio"
+                  name="gender"
+                  value="male"
+                  formControlName="gender"
+                  required
+                />
+                <span class="custom-radio"></span>
+                Male
+              </label>
+              <label class="radio-label">
+                <input
+                  type="radio"
+                  name="gender"
+                  value="female"
+                  formControlName="gender"
+                  required
+                />
+                <span class="custom-radio"></span>
+                Female
+              </label>
+            </div>
+          </div>
+          <!-- </div> -->
+        </div>
+        <!-- <div class="row mx-auto">
+          <div class="col-md-12 mx-auto">
+            <div class="row mx-auto">
+              <div class="input-group">
+                <label for="gender">Gender</label>
+                <input
+                  type="radio"
+                  formControlName="gender"
+                  id="gender"
+                  placeholder="Gender"
+                  value="male"
+                />
+                <label for="male">Male</label>
+                <input
+                  type="radio"
+                  formControlName="gender"
+                  id="gender"
+                  placeholder="Gender"
+                  value="female"
+                />
+                <label for="male">Female</label>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <div class="col-3 mx-auto">
+          <button
+            class="view-more-btn"
+            (click)="register()"
+            [disabled]="registerForm.invalid"
+          >
+            Create Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

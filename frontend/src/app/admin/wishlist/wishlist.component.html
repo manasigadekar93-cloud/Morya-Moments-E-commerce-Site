@@ -1,0 +1,59 @@
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-2xl font-semibold mb-4">My Wishlist</h1>
+  <div class="space-y-4">
+    @for (product of wishlistService.wishlists; track $index) {
+
+    <div
+      class="bg-white shadow-md rounded-lg overflow-hidden flex items-center p-4"
+    >
+      <img
+        [src]="'http://localhost:3000' + product.image[0]"
+        class="w-32 h-32 object-cover rounded-md"
+        alt="Product Image"
+      />
+      <div class="ml-4 flex-1">
+        <h2 class="text-lg font-bold">{{ product.name }}</h2>
+        <div class="price-span flex gap-4">
+          <h4 class="original-price">₹{{ sellingPrice(product) }}</h4>
+          <h5 class="price">₹{{ product.Price }}</h5>
+          <h6 class="discount">{{ product.Discount }}% off</h6>
+        </div>
+
+        <button
+          class="btn-add-to-cart mt-2 text-white px-4 py-2 rounded-md hover:bg-blue-600 add-cart"
+          (click)="addToCart(product)"
+        >
+          @if(isProductInCart(product._id!)){
+          <i class="fa-solid fa-cart-shopping"></i>Remove From Cart }@else {
+          <i class="fa-solid fa-cart-shopping"></i>Add to Cart }
+        </button>
+      </div>
+      <button class="delete-btn" (click)="addToWishList(product)">
+        <i class="fa fa-trash" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    } @empty {
+    <div class="bg-gray-100 flex items-center justify-center h-screen">
+      <div class="bg-white p-10 rounded-2xl shadow-lg text-center max-w-md">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/1178/1178428.png"
+          alt="Empty Wishlist"
+          class="w-32 mx-auto mb-4"
+        />
+        <h2 class="text-2xl font-semibold text-gray-800">
+          Your Wishlist is Empty
+        </h2>
+        <p class="text-gray-500 mt-2">
+          Looks like you haven’t added anything to your wishlist yet.
+        </p>
+        <a
+          routerLink="/product"
+          class="mt-4 inline-block text-white px-6 py-2 rounded-lg text-lg shopping-btn"
+          >Start Shopping</a
+        >
+      </div>
+    </div>
+    }
+  </div>
+</div>

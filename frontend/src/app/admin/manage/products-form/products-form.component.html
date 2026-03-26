@@ -1,0 +1,386 @@
+<div class="flex flex-col items-center px-5">
+  @if(id){
+  <h4 class="add-head addProd-tlt">Update Idol</h4>
+  } @else{
+  <h4 class="add-head addProd-tlt">Add New Idol</h4>
+  }
+  <div class="ms-5 m-3 w-50 p-3">
+    <div class="card add-card add-prod shadow-lg px-4">
+      <div class="row mx-auto">
+        <form class="row g-3" [formGroup]="productForm">
+          <div class="col-md-12">
+            <label for="prodName" class="form-label add-info font-semibold"
+              >Idol Name</label
+            >
+            <input
+              name="prodName"
+              type="text"
+              class="form-control add-input"
+              id="prodName"
+              formControlName="name"
+              required
+            />
+          </div>
+          <div class="col-md-12" formArrayName="image">
+            <div class="flex justify-between">
+              <p class="form-label font-semibold">Add Image</p>
+              <button mat-raised-button color="yellow" (click)="addImage()">
+                Add Images
+              </button>
+            </div>
+            @for (item of images.controls; track $index) {
+            <label for="ProdImg" class="form-label"
+              >Image {{ $index + 1 }}
+            </label>
+            <input
+              name="prodimg"
+              type="text"
+              class="form-control add-input"
+              id="ProdImg"
+              [formControlName]="$index"
+              required
+            />
+            }
+          </div>
+          <div class="col-4">
+            <label for="prodid" class="form-label font-semibold">Idol Id</label>
+            <input
+              name="prodid"
+              type="text"
+              class="form-control add-input"
+              id="prodid"
+              formControlName="prodId"
+              required
+            />
+          </div>
+          <div class="col-4">
+            <label for="prodsize" class="form-label font-semibold"
+              >Idol Size</label
+            >
+            <input
+              name="prodsize"
+              type="text"
+              class="form-control add-input"
+              id="prodsize"
+              formControlName="id_size"
+              required
+            />
+          </div>
+          <div class="col-4">
+            <label for="Prodprice" class="form-label font-semibold"
+              >Idol Price</label
+            >
+            <input
+              name="prodprice"
+              type="text"
+              class="form-control add-input"
+              id="Prodprice"
+              formControlName="Price"
+              required
+            />
+          </div>
+          <div class="col-4">
+            <label for="discount" class="form-label font-semibold"
+              >Discount</label
+            >
+            <input
+              name="discount"
+              type="text"
+              class="form-control add-input"
+              id="discount"
+              formControlName="Discount"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="Prodcategory" class="form-label font-semibold"
+              >Idol Category</label
+            >
+            <select
+              name="Prodcategory"
+              id="Prodcategory"
+              class="form-select add-input"
+              formControlName="categoryId"
+            >
+              @for (item of categories; track $index) {
+              <option [value]="item._id">{{ item.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="DColor" class="form-label font-semibold"
+              >Dhotar Color
+            </label>
+            <input
+              name="DColor"
+              type="text"
+              class="form-control add-input"
+              id="DColor"
+              formControlName="DhotarColor"
+              required
+            />
+          </div>
+          <div class="col-6">
+            <label for="UColor" class="form-label font-semibold"
+              >Uparn Color
+            </label>
+            <input
+              name="UColor"
+              type="text"
+              class="form-control add-input"
+              id="UColor"
+              formControlName="UparnColor"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label for="shortProdDesc" class="form-label font-semibold"
+              >Short Description of Product</label
+            >
+            <textarea
+              name="shortProdDesc"
+              id="shortProdDesc"
+              class="form-control add-input"
+              formControlName="discription"
+              required
+            ></textarea>
+          </div>
+          <div class="col-12">
+            <label for="prodDesc" class="form-label font-semibold"
+              >Long Description of Product</label
+            >
+            <textarea
+              name="prodDesc"
+              id="prodDesc"
+              class="form-control add-input"
+              formControlName="longDescription"
+              required
+            ></textarea>
+          </div>
+
+          <div class="col-6">
+            <label for="prodCount" class="form-label font-semibold"
+              >Stock of Product</label
+            >
+            <input
+              name="prodCount"
+              type="number"
+              class="form-control add-input"
+              id="prodCount"
+              formControlName="stock"
+              required
+            />
+          </div>
+          <div class="form-check col-6">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              id="flexCheckDefault"
+              formControlName="isNewModel"
+            />
+            <label class="form-check-label" for="flexCheckDefault">
+              Is New Model
+            </label>
+          </div>
+          @if(id){
+          <div class="flex justify-center pb-4">
+            <button mat-raised-button color="primary" (click)="updateProduct()">
+              Update
+            </button>
+          </div>
+          }@else {
+          <div class="flex justify-center pb-4">
+            <button mat-raised-button color="primary" (click)="addProduct()">
+              Add
+            </button>
+          </div>
+          }
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- @if(id){
+<h4 class="add-head addProd-tlt">Update Idol</h4>
+} @else{
+<h4 class="add-head addProd-tlt">Add New Idol</h4>
+}
+<main class="container">
+  <h2>Edit Profile</h2>
+  <form id="editProfileForm" class="profile-form" [formGroup]="productForm">
+    <div class="unique-textbox-container">
+      <input
+        name="prodName"
+        type="text"
+        class="form-control add-input"
+        id="prodName"
+        formControlName="name"
+        required
+      />
+      <label for="prodName" class="unique-textbox-label">Product Name</label>
+    </div>
+    <div class="col-md-12" formArrayName="image">
+      <div class="flex justify-between">
+        <p class="form-label font-semibold">Add Image</p>
+        <button mat-raised-button color="yellow" (click)="addImage()">
+          Add Images
+        </button>
+      </div>
+      @for (item of images.controls; track $index) {
+      <label for="ProdImg" class="form-label">Image {{ $index + 1 }} </label>
+      <input
+        name="prodimg"
+        type="text"
+        class="form-control add-input"
+        id="ProdImg"
+        [formControlName]="$index"
+        required
+      />
+      }
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="prodid"
+        type="text"
+        class="form-control add-input"
+        id="prodid"
+        formControlName="prodId"
+        required
+      />
+      <label for="prodid" class="unique-textbox-label">Product Id</label>
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="prodsize"
+        type="text"
+        class="form-control add-input"
+        id="prodsize"
+        formControlName="id_size"
+        required
+      />
+      <label for="prodsize" class="unique-textbox-label">Product Size</label>
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="prodprice"
+        type="text"
+        class="form-control add-input"
+        id="Prodprice"
+        formControlName="Price"
+        required
+      />
+      <label for="prodprice" class="unique-textbox-label">Idol Price</label>
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="discount"
+        type="text"
+        class="form-control add-input"
+        id="discount"
+        formControlName="Discount"
+      />
+      <label for="discount" class="unique-textbox-label">Discount</label>
+    </div>
+    <div class="unique-textbox-container">
+      <label for="Prodcategory" class="form-label font-semibold"
+        >Idol Category</label
+      >
+      <select
+        name="Prodcategory"
+        id="Prodcategory"
+        class="form-select add-input"
+        formControlName="categoryId"
+      >
+        @for (item of categories; track $index) {
+        <option [value]="item._id">{{ item.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="DColor"
+        type="text"
+        class="form-control add-input"
+        id="DColor"
+        formControlName="DhotarColor"
+        required
+      />
+      <label for="DColor" class="unique-textbox-label">Dhotar Colour</label>
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="UColor"
+        type="text"
+        class="form-control add-input"
+        id="UColor"
+        formControlName="UparnColor"
+        required
+      />
+      <label for="UColor" class="unique-textbox-label">Uparn Colour</label>
+    </div>
+    <div class="unique-textbox-container">
+      <textarea
+        name="shortProdDesc"
+        id="shortProdDesc"
+        class="form-control add-input"
+        formControlName="discription"
+        required
+      ></textarea>
+      <label for="shortProdDesc" class="unique-textbox-label"
+        >Short Description of Product</label
+      >
+    </div>
+    <div class="unique-textbox-container">
+      <textarea
+        name="prodDesc"
+        id="prodDesc"
+        class="form-control add-input"
+        formControlName="longDescription"
+        required
+      ></textarea>
+      <label for="prodDesc" class="unique-textbox-label"
+        >Long Description of Product</label
+      >
+    </div>
+    <div class="unique-textbox-container">
+      <input
+        name="prodCount"
+        type="number"
+        class="form-control add-input"
+        id="prodCount"
+        formControlName="stock"
+        required
+      />
+      <label for="prodCount" class="unique-textbox-label"
+        >Stock of Product</label
+      >
+    </div>
+    <div class="form-check col-6">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="flexCheckDefault"
+        formControlName="isNewModel"
+      />
+      <label class="form-check-label" for="flexCheckDefault">
+        Is New Model
+      </label>
+    </div>
+    @if(id){
+    <div class="flex justify-center pb-4">
+      <button mat-raised-button color="primary" (click)="updateProduct()">
+        Update
+      </button>
+    </div>
+    }@else {
+    <div class="flex justify-center pb-4">
+      <button mat-raised-button color="primary" (click)="addProduct()">
+        Add
+      </button>
+    </div>
+    }
+    <body>
+      <button class="hover-button">Hover Me</button>
+    </body>
+  </form>
+</main> -->

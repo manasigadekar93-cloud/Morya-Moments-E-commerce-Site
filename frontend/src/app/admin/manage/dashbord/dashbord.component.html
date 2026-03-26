@@ -1,0 +1,54 @@
+<div class="flex">
+  <app-all-reports></app-all-reports>
+
+  <div class="flex bg-gray-200 h-20 w-80 mx-4 items-center p-4">
+    <div class="bg-dark w-20 h-20 flex items-center justify-center text-white">
+      <i data-lucide="users"></i>
+    </div>
+    <!-- Lucide icon -->
+    <div class="flex flex-col justify-center text-black text-center flex-1">
+      <h5>Total Customers</h5>
+      @if (totalCustomers !== null) {
+      <p class="card-text">
+        {{ totalCustomers }}
+      </p>
+      } @if (totalCustomers === null) {
+      <p class="card-text">Loading...</p>
+      }
+    </div>
+  </div>
+
+  <div class="flex bg-gray-200 h-20 w-80 mx-4 items-center p-4">
+    <div class="bg-dark w-20 h-20 flex items-center justify-center text-white">
+      <i data-lucide="package"></i>
+    </div>
+    <!-- Lucide icon -->
+    <div class="flex flex-col justify-center text-black text-center flex-1">
+      <h5>Total Products</h5>
+      @if (totalProducts !== null) {
+      <p class="card-text">
+        {{ totalProducts }}
+      </p>
+      } @if (totalProducts === null) {
+      <p class="card-text">Loading...</p>
+      }
+    </div>
+  </div>
+
+  <div class="flex bg-gray-200 h-20 w-80 mx-4 items-center p-4">
+    <div class="bg-dark w-20 h-20 flex items-center justify-center text-white">
+      <i data-lucide="clipboard-list"></i>
+    </div>
+    <!-- Lucide icon -->
+    <div class="flex flex-col justify-center text-black text-center flex-1">
+      <h5>Total Orders</h5>
+      @if (totalOrders !== null) {
+      <p class="card-text">
+        {{ totalOrders }}
+      </p>
+      } @if (totalOrders === null) {
+      <p class="card-text">Loading...</p>
+      }
+    </div>
+  </div>
+</div>

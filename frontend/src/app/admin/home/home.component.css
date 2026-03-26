@@ -1,0 +1,13 @@
+.card-row {
+    display: flex;
+    justify-content: space-between;
+
+  }
+  .card {
+    border: 1px solid #ccc;
+    padding: 16px;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  }  

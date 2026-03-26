@@ -1,0 +1,99 @@
+<div
+  class="h-screen w-72 bg-gradient-to-b from-gray-700 to-gray-800 text-white flex flex-col p-5 shadow-xl shadow-lg"
+>
+  <h2 class="text-2xl font-bold mb-8 text-center tracking-wide">
+    My Dashboard
+  </h2>
+
+  <nav class="space-y-2">
+    <a routerLink="/admin/dash" class="sidebar-link text-white no-underline">
+      <i data-lucide="home"></i> Dashboard
+    </a>
+    <a
+      routerLink="/admin/userReports"
+      class="sidebar-link text-white no-underline"
+    >
+      <i data-lucide="users"></i> Customers
+    </a>
+    <a
+      routerLink="/admin/productReports"
+      class="sidebar-link text-white no-underline"
+    >
+      <i data-lucide="package"></i> Products
+    </a>
+    <a
+      routerLink="/admin/sellingReports"
+      class="sidebar-link text-white no-underline"
+    >
+      <i data-lucide="shopping-cart"></i> Selling
+    </a>
+    <a
+      routerLink="/admin/orderReports"
+      class="sidebar-link text-white no-underline"
+    >
+      <i data-lucide="clipboard-list"></i> Orders
+    </a>
+  </nav>
+</div>
+
+<!-- <div class="container">
+  <h4>Welcome: amangmail.com</h4>
+  <div class="row">
+    <div class="col-md-3" *ngFor="let card of dashboardCards">
+      <div class="card text-white bg-dark mb-3">
+        <div class="card-body text-center">
+          <i data-lucide="{{ card.icon }}" class="mb-2"></i>
+          <h5 class="card-title">{{ card.title }}</h5>
+          <p class="card-text">{{ card.value }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bg-dark text-white">
+    <div class="card-header bg-primary">Users List</div>
+    <div class="card-body">
+      <table class="table table-dark">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>City</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+              <td>{{ user.id }}</td>
+              <td>{{ user.firstname }}</td>
+              <td>{{ user.lastname }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.password }}</td>
+              <td>{{ user.contact }}</td>
+              <td>{{ user.address }}</td>
+              <td>{{ user.city }}</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div> -->
+
+<!-- <div
+  class="h-screen w-72 bg-gradient-to-b from-gray-900 to-gray-800 text-white flex flex-col p-5 shadow-xl"
+>
+  <h2 class="text-2xl font-bold mb-8 text-center tracking-wide">
+    My Dashboard
+  </h2>
+  <div class="sidebar">
+    <a routerLink="/dashboard"> <i data-lucide="home"></i> Dashboard </a>
+    <a routerLink="/customers"> <i data-lucide="users"></i> Customers </a>
+    <a routerLink="/products"> <i data-lucide="package"></i> Products </a>
+    <a routerLink="/selling"> <i data-lucide="shopping-cart"></i> Selling </a>
+    <a routerLink="/orders"> <i data-lucide="clipboard-list"></i> Orders </a>
+  </div>
+</div> -->

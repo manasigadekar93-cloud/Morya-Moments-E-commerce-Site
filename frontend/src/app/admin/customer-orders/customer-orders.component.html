@@ -1,0 +1,128 @@
+<!-- <div class="p-8">
+  <div class="max-w-5xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+    <h4>My Orders</h4>
+    <div class="m-4">
+      @for (order of orders; track $index) { @for (item of order.items; track
+      $index) {
+      <div class="flex items-start py-2 rounded-lg shadow-sm border-1 mt-2">
+        <div>
+          <img
+            [src]="'http://localhost:3000' + item.product.image[0]"
+            alt="Product"
+            class="w-40 h-40 rounded-md"
+          />
+        </div>
+        <div class="ml-4 flex-1">
+          <p class="font-semibold">
+            {{ item.product.name }}
+          </p>
+          <p class="font">
+            {{ item.product.discription }}
+          </p>
+          <p class="text-gray-700 flex gap-2">
+            &#8377;{{ sellingPrice(item.product) * item.quantity }}
+            <span class="line-through text-gray-500"
+              >&#8377;{{ item.product.Price * item.quantity }}</span
+            >
+            <span class="text-green-600"
+              >{{ item.product.Discount * item.quantity }}% Off</span
+            >
+          </p>
+          <p>
+            <span>Order Date : </span
+            ><span>{{ order.date | date : "mediumDate" }}</span>
+            <span class="ml-8 text-green-600"
+              >Order Status : {{ order.status }}
+            </span>
+          </p>
+          <button [routerLink]="'orders/' + item.product._id">
+            View Details
+          </button>
+        </div>
+        <div>
+          <p class="pr-4">Quantity</p>
+          <span class="text-gray-900 text-sm border-1 py-2 px-3">{{
+            item.quantity
+          }}</span>
+        </div>
+      </div>
+
+      } }
+    </div>
+  </div>
+</div> -->
+
+<div class="p-8">
+  <div class="max-w-5xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+    <h4>My Orders</h4>
+    <div class="m-4">
+      @for (order of orders; track $index) { @for (item of order.items; track
+      $index) {
+      <div class="flex items-start py-2 rounded-lg shadow-sm border-1 mt-2">
+        <div>
+          <img
+            [src]="'http://localhost:3000' + item.product.image[0]"
+            alt="Product"
+            class="w-40 h-40 rounded-md"
+          />
+        </div>
+        <div class="ml-4 flex-1">
+          <p class="font-semibold">
+            {{ item.product.name }}
+          </p>
+          <!-- <p class="font">
+            {{ item.product.discription }}
+          </p> -->
+          <p class="text-gray-700 flex gap-2">
+            &#8377;{{ sellingPrice(item.product) * item.quantity }}
+            <span class="line-through text-gray-500"
+              >&#8377;{{ item.product.Price * item.quantity }}</span
+            >
+            <span class="text-green-600"
+              >{{ item.product.Discount * item.quantity }}% Off</span
+            >
+          </p>
+          <p>
+            <span class="font-semibold">Order Date : </span
+            ><span>{{ order.date | date : "mediumDate" }}</span>
+            <span class="ml-8 text-green-600"
+              >Order Status : {{ order.status }}
+            </span>
+          </p>
+          <!-- <button [routerLink]="'orders/' + item.product._id">
+            View Details
+          </button> -->
+          <div>
+            <p>
+              <span class="font-semibold">Customer Name : </span
+              ><span>{{ order.address.name }}</span>
+            </p>
+          </div>
+          <div>
+            <p>
+              <span class="font-semibold">Customer Address : </span>
+              <span>
+                {{ order.address.address1 }},{{ order.address.address2 }}.</span
+              >
+            </p>
+          </div>
+          <div>
+            <p>
+              <span class="font-semibold">City : </span
+              ><span>{{ order.address.city }}</span>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p class="pr-4">Quantity</p>
+          <span class="text-gray-900 text-sm border-1 py-2 px-3">{{
+            item.quantity
+          }}</span>
+        </div>
+      </div>
+
+      } }
+    </div>
+  </div>
+</div>
